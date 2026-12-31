@@ -1,62 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff2f6">
-<title>A Little Surprise for Mim</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff2f6"><title>A Little Surprise for Mim ♡</title>
 <style>
-:root{--pink:#e98ba9;--deep:#9e526f;--ink:#684858;--paper:#fffafd}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#fff 0 8%,transparent 30%),linear-gradient(135deg,#fff8fb,#ffeaf1 55%,#fff9fc);overflow-x:hidden}
-.petal{position:fixed;top:-30px;color:#e99ab4;opacity:.5;animation:fall linear infinite;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-main{width:min(92%,680px);margin:7vh auto 40px;text-align:center;position:relative}
-.card{background:rgba(255,255,255,.82);border:1px solid #f8d8e3;border-radius:28px;padding:clamp(26px,6vw,52px);box-shadow:0 18px 60px #bd78931c;backdrop-filter:blur(8px)}
-.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#c17b96}
-h1{font-size:clamp(38px,9vw,65px);font-weight:normal;line-height:1.05;margin:17px 0 12px;color:#a95d7a}
-.subtitle{font:15px/1.7 Arial,sans-serif;color:#987486;max-width:440px;margin:0 auto 27px}
-button{border:0;border-radius:999px;background:linear-gradient(135deg,#edabc0,#d97d9f);color:white;padding:15px 27px;font:600 13px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 22px #d98ca64a;transition:.2s}
-button:hover{transform:translateY(-2px)}
-.letter{display:none;text-align:left;margin-top:30px;padding:25px 23px;border-radius:18px;background:#fff9fb;border:1px solid #f6dce5;animation:appear .8s ease}
-.letter.show{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.letter p{font-size:17px;line-height:1.85;margin:0 0 14px}
-.sign{font-style:italic;color:#b56c89;text-align:right;margin-top:22px!important}
-.heart{font-size:25px;color:#d982a1;margin:18px 0 0}
-footer{font:11px Arial,sans-serif;letter-spacing:1px;color:#b58b9d;margin-top:22px}
-</style>
-</head>
-<body>
-<main>
-<section class="card">
-<div class="eyebrow">A small note for the new year</div>
-<h1>Hey, Mim <span style="font-size:.65em">♡</span></h1>
-<p class="subtitle">Before the year turns a new page, I wanted to leave a little something here for you.</p>
-<button id="open" onclick="openLetter()">Open your little surprise ✨</button>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#765467;font-family:Georgia,serif;background:radial-gradient(circle at 15% 10%,#fff 0 8%,transparent 30%),linear-gradient(135deg,#fff9fc,#ffedf3 55%,#fffafd);overflow-x:hidden}
+main{width:min(92%,700px);margin:28px auto 50px;text-align:center;position:relative;z-index:1}.panel{background:#ffffffdf;border:1px solid #f4d8e2;border-radius:27px;padding:clamp(24px,5vw,46px);box-shadow:0 20px 60px #b76f8b18;margin:18px 0}
+.kicker{font:600 10px Arial;letter-spacing:3px;text-transform:uppercase;color:#c17e98}h1{font-size:clamp(42px,10vw,68px);font-weight:normal;color:#a95d7a;margin:15px 0 10px}h2{font-weight:normal;color:#a95d7a;font-size:30px;margin:0 0 12px}
+p{font-size:16px;line-height:1.8}.intro{max-width:470px;margin:0 auto 20px;color:#98788a;font:14px/1.8 Arial}
+button{border:0;border-radius:30px;padding:14px 22px;color:white;background:linear-gradient(135deg,#efb1c5,#d77e9e);font:600 13px Arial;cursor:pointer;box-shadow:0 8px 22px #d98ca644;margin:5px}button:hover{transform:translateY(-2px)}button:disabled{opacity:.75}
+.envelope-wrap{margin:25px auto 18px;width:190px;height:130px;position:relative;perspective:700px}.envelope{position:absolute;bottom:0;width:190px;height:120px;background:#f3bfd0;border-radius:8px;box-shadow:0 12px 25px #c9879c35}.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#fbe1e9,#edb4c7);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}.flap{position:absolute;top:0;width:100%;height:75px;background:#f4b9cc;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:2}.seal{position:absolute;z-index:3;left:78px;top:48px;background:#d77e9e;color:white;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;transition:opacity .3s}.envelope.open .flap{transform:rotateX(180deg)}.envelope.open .seal{opacity:0}
+.letter,.note{display:none;text-align:left;margin:22px auto 0;padding:22px;border:1px solid #f3dce5;border-radius:17px;background:#fff9fb;max-width:560px;animation:rise .6s}.letter.show,.note.show{display:block}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.letter p{margin:0 0 13px}.signature{text-align:right;color:#b66d89;font-style:italic;margin-top:18px!important}.actions{display:none;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:17px}.soft{background:#fff;color:#b66d89;border:1px solid #f0cbd8;box-shadow:none}.note{text-align:center;background:#fff1f6;border-style:dashed;color:#9a617b}.wish{font-size:18px;min-height:54px;display:grid;place-items:center}.end{font-size:17px;line-height:1.85;color:#916b7e}.heart{font-size:26px;color:#d982a1;margin-top:14px}footer{font:10px Arial;letter-spacing:2px;color:#b58b9d;margin-top:22px}
+.petal{position:fixed;top:-30px;color:#e99ab4;opacity:.5;animation:fall linear infinite;pointer-events:none;z-index:0}@keyframes fall{to{transform:translate(30px,110vh) rotate(360deg)}}.spark{position:fixed;z-index:5;pointer-events:none;font-size:19px;animation:burst 1.5s forwards}@keyframes burst{to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.4)}}
+@media(max-width:480px){main{margin-top:14px}.panel{border-radius:21px}.letter{padding:18px}.actions button{width:100%}}
+</style></head>
+<body><main>
+<section class="panel">
+<div class="kicker">A little something, just for you</div><h1>Hey, Mim <span style="font-size:.62em">♡</span></h1>
+<p class="intro">A new year is here, and I saved a tiny moment to make you smile. No big reason—just a little surprise.</p>
+<div class="envelope-wrap"><div class="envelope" id="envelope"><div class="flap"></div><div class="seal">♡</div></div></div>
+<button id="openBtn" onclick="openLetter()">Open your letter ✨</button>
 <div class="letter" id="letter">
 <p>Dear Mim,</p>
-<p>As a new year begins, I hope life brings you countless reasons to smile, peaceful days, lovely surprises, and people who make you feel appreciated.</p>
-<p>I may not always find the perfect words, but I genuinely hope this year is kind to you. Keep being the wonderful person you are, and never forget that you deserve all the good things coming your way.</p>
-<p>And, just a little secret between these lines: getting to know you has made some ordinary days feel a bit more special.</p>
-<p>May 2027 be filled with happiness, new memories, and beautiful beginnings. Happy New Year, Mim! 🌷</p>
-<p class="sign">A little wish, from someone who thinks you're special ♡</p>
+<p>As 2027 begins, I hope it brings you peaceful mornings, unexpected reasons to smile, new adventures, and the kind of happiness that stays long after a moment has passed.</p>
+<p>I hope you keep believing in yourself, keep doing the things that make your eyes light up, and never forget how much goodness you deserve.</p>
+<p>And here's a small, honest thought: getting to know you has made a few ordinary days feel a little more special. I don't need to turn that into a big announcement; I just wanted you to know that you matter.</p>
+<p>May this year be gentle with you, full of lovely surprises, and filled with memories you'll look back on with a smile.</p>
+<p><strong>Happy New Year, Mim! 🌷</strong></p>
+<p class="signature">A little wish, from someone who thinks you're special ♡</p>
 </div>
-<div class="heart">♡</div>
-<footer>MADE WITH A LITTLE EXTRA THOUGHT · 2027</footer>
+<div class="actions" id="actions"><button class="soft" onclick="toggleSecret()">A tiny secret 💌</button><button class="soft" onclick="makeWish()">Pick a little wish ✨</button></div>
+<div class="note" id="secret">A tiny secret? I really like your smile, the sparkle in your eyes, your personality, and all those little things that make you uniquely you. It's hard to put it all into words—but those details make you special to me. ♡</div>
+<div class="note" id="wishBox"><div class="kicker">A wish for you</div><div class="wish" id="wishText">May your days be as lovely as the hopes you carry.</div></div>
 </section>
+<section class="panel"><div class="kicker">One last thing</div><h2>Here's to your 2027 🌸</h2>
+<p class="end">More laughter. More courage. More beautiful little moments. And may you always find a reason to smile—even on the ordinary days.</p>
+<button onclick="celebrate()">Make a little magic 🎆</button><div class="heart">♡</div><footer>MADE WITH A LITTLE EXTRA THOUGHT · 2027</footer></section>
 </main>
 <script>
-function openLetter(){
- document.getElementById('letter').classList.add('show');
- document.getElementById('open').textContent='A little wish, just for you 💗';
- document.getElementById('open').disabled=true;
-}
-for(let i=0;i<18;i++){
- const p=document.createElement('div');p.className='petal';p.textContent=['✿','♡','·'][i%3];
- p.style.left=(Math.random()*100)+'vw';p.style.animationDuration=(9+Math.random()*12)+'s';
- p.style.animationDelay=(-Math.random()*18)+'s';p.style.fontSize=(12+Math.random()*15)+'px';document.body.appendChild(p);
-}
-</script>
-</body>
-</html>
+const wishes=["May you find happiness in the little things. 🌷","May good news find its way to you. ✨","May you feel proud of how far you've come. ♡","May 2027 bring kind people and lovely memories.","May every new beginning bring you hope. 🌸","May your smile have a hundred reasons this year."];
+let wi=0;function openLetter(){document.getElementById('envelope').classList.add('open');document.getElementById('letter').classList.add('show');document.getElementById('actions').style.display='flex';let b=document.getElementById('openBtn');b.textContent='Your letter is open ♡';b.disabled=true}
+function toggleSecret(){document.getElementById('secret').classList.toggle('show')}
+function makeWish(){document.getElementById('wishBox').classList.add('show');document.getElementById('wishText').textContent=wishes[wi++%wishes.length]}
+function celebrate(){let a=['✦','♡','✧','❀','✺'];for(let i=0;i<55;i++){let s=document.createElement('span');s.className='spark';s.textContent=a[Math.floor(Math.random()*a.length)];s.style.left=(8+Math.random()*84)+'vw';s.style.top=(20+Math.random()*55)+'vh';s.style.setProperty('--x',(Math.random()*220-110)+'px');s.style.setProperty('--y',(Math.random()*-220-30)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1600)}}
+for(let i=0;i<22;i++){let p=document.createElement('div');p.className='petal';p.textContent=['✿','♡','·','❀'][i%4];p.style.left=Math.random()*100+'vw';p.style.animationDuration=10+Math.random()*15+'s';p.style.animationDelay=-Math.random()*22+'s';p.style.fontSize=12+Math.random()*15+'px';document.body.appendChild(p)}
+</script></body></html>
